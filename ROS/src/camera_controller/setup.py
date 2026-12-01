@@ -25,10 +25,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            "first_node = camera_controller.test_node:main", #Executable name for test_node
-            "draw_circle = camera_controller.draw_circle:main", # Executable name for draw_circle
-            "pose_subscriber = camera_controller.pose_subscriber:main", # Executable name for pose_subscriber
-            "turtle_controller = camera_controller.turtle_controller:main" # Executable name for turtle_controller
+            "sun_tracker = camera_controller.sun_tracking_publisher:main" #Executable name for sun tracking publisher
         ],
     },
 )
