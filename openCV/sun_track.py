@@ -48,3 +48,9 @@ def offset_calc(img):
         offsetY = int((h/2 - center[1]))
         offsetX = int((w/2 - center[0]))
         return offsetX, offsetY
+
+def sun_track(img):
+    image = pre_processing(img)
+    image = hough(image)
+    offset = offset_calc(image)
+    return offset
