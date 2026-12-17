@@ -38,7 +38,7 @@ class TrackSunNode(Node):
 
         #checks frame was successfully retrieved
         if not ok:
-            self.get_logger.info("Error - Failed to capture frame")
+            self.get_logger().info("Error - Failed to capture frame")
             self.timer.cancel()
             return
         self.sun_track(frame)
@@ -51,7 +51,7 @@ class TrackSunNode(Node):
 
         #checks image was loaded correctly
         if src is None: 
-            self.get_logger.info("Error - File not found")
+            self.get_logger().info("Error - File not found")
             raise FileNotFoundError
 
         #changes image to black and white
@@ -84,10 +84,10 @@ class TrackSunNode(Node):
         #calculates centre of the sun
         center = 0
 
-        if img is None:
+        if sun is None:
             self.get_logger().info("SunNotFound")
 
-        if img is not None:
+        if sun is not None:
             img = np.uint16(np.around(sun))
 
             #gets center of the sun
